@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sổ tay ôn tập · Triết học Mác – Lênin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCEDF2;
+  --bg-deep:#F7DBE6;
+  --bg-wash:#FBE3EC;
+  --cream:#FFFBFD;
+  --rose:#D25C89;
+  --rose-deep:#B8467A;
+  --rose-soft:#EBA9C4;
+  --wine:#6E203F;
+  --wine-2:#8A2B52;
+  --ink:#3B2330;
+  --ink-soft:#5C4351;
+  --gold:#BE9438;
+  --sage:#7FA98C;
+  --sage-deep:#5E8770;
+  --line:#EEC8D8;
+  --line-soft:#F3D6E1;
+  --shadow:0 18px 40px -24px rgba(110,32,63,.45);
+  --shadow-sm:0 8px 22px -16px rgba(110,32,63,.5);
+  --radius:20px;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 82% -8%, #FBDCEA 0%, rgba(251,220,234,0) 60%),
+    radial-gradient(900px 500px at 8% 12%, #F6E7C8 0%, rgba(246,231,200,0) 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--wine));z-index:100;transition:width .1s linear}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);background:rgba(252,237,242,.82);border-bottom:1px solid var(--line-soft)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:700;color:var(--wine);font-size:1.02rem;white-space:nowrap}
+.brand svg{flex:0 0 auto}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{
+  font-size:.82rem;font-weight:500;letter-spacing:.01em;color:var(--ink-soft);
+  text-decoration:none;padding:6px 12px;border-radius:999px;transition:.2s;white-space:nowrap
+}
+.nav-links a:hover{background:var(--bg-deep);color:var(--wine)}
+.nav-links a.active{background:var(--wine);color:#fff}
+.nav-toggle{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:78px 0 56px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--rose-deep);margin-bottom:22px
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--rose)}
+.hero h1{
+  font-family:'Playfair Display',serif;font-weight:800;line-height:1.03;margin:0 0 20px;
+  font-size:clamp(2.5rem,6vw,4.15rem);color:var(--wine);letter-spacing:-.01em
+}
+.hero h1 em{font-style:italic;color:var(--rose-deep);font-weight:600}
+.hero .lead{font-size:1.08rem;color:var(--ink-soft);max-width:44ch;margin:0 0 26px}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:var(--shadow-sm)}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--wine);line-height:1}
+.stat span{font-size:.76rem;color:var(--ink-soft);letter-spacing:.02em}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:380px;height:auto;filter:drop-shadow(0 24px 40px rgba(110,32,63,.22))}
+.spin{transform-origin:center;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- section frame ---------- */
+.section{padding:60px 0;position:relative}
+.section+.section{border-top:1px solid var(--line-soft)}
+.sec-head{margin-bottom:34px;max-width:62ch}
+.sec-num{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--rose-deep);letter-spacing:.05em}
+.sec-head h2{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.8rem,3.6vw,2.7rem);
+  color:var(--wine);margin:6px 0 12px;line-height:1.08;letter-spacing:-.01em
+}
+.sec-head p{color:var(--ink-soft);font-size:1.02rem;margin:0}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 28px;box-shadow:var(--shadow);margin-bottom:22px;position:relative
+}
+.card h3{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1.28rem;color:var(--wine);
+  margin:0 0 6px;display:flex;align-items:baseline;gap:10px
+}
+.card h3 .tag{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rose-deep);background:var(--bg-wash);
+  padding:3px 9px;border-radius:999px;border:1px solid var(--line)
+}
+.card h4{font-family:'Be Vietnam Pro';font-weight:700;color:var(--wine-2);font-size:1rem;margin:20px 0 6px;letter-spacing:.005em}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 12px;padding-left:0;list-style:none}
+.card ul li{position:relative;padding-left:24px;margin-bottom:8px}
+.card ul li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--rose-soft);border:1.5px solid var(--rose)}
+.hl{background:linear-gradient(180deg,transparent 58%,#F8D2A8 58%);padding:0 2px;font-weight:500;color:var(--ink)}
+.term{font-weight:600;color:var(--wine-2)}
+.quote{
+  border-left:3px solid var(--rose);background:var(--bg-wash);border-radius:0 14px 14px 0;
+  padding:14px 18px;margin:14px 0;font-family:'Lora',serif;font-style:italic;color:var(--ink-soft);font-size:.98rem
+}
+.quote cite{display:block;font-style:normal;font-family:'Be Vietnam Pro';font-size:.78rem;color:var(--rose-deep);margin-top:6px;font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card.sm{padding:22px 22px;margin-bottom:0}
+.card.sm h3{font-size:1.08rem}
+
+/* pillars overview */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.pillar{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pillar::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--bg-wash),transparent 70%)}
+.pillar .p-k{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose-deep);font-size:.9rem}
+.pillar h3{font-family:'Playfair Display',serif;color:var(--wine);font-size:1.4rem;margin:4px 0 10px}
+.pillar ul{list-style:none;padding:0;margin:0}
+.pillar ul li{padding-left:22px;position:relative;margin-bottom:7px;font-size:.94rem}
+.pillar ul li::before{content:"→";position:absolute;left:0;color:var(--rose)}
+
+/* dialectic pair cards */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;background:var(--cream);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.pair>div{padding:16px 18px}
+.pair .side-a{background:linear-gradient(180deg,#FFF3F8,#FFFBFD)}
+.pair .side-b{background:linear-gradient(180deg,#F1F7F3,#FFFBFD)}
+.pair h5{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:1.02rem;color:var(--wine)}
+.pair .side-b h5{color:var(--sage-deep)}
+.pair p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.pair .mid{display:flex;align-items:center;justify-content:center;background:var(--bg-wash);color:var(--rose-deep);font-family:'Playfair Display',serif;font-style:italic;padding:0 14px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* law cards (3 quy luật) */
+.law{border-left:4px solid var(--rose);background:var(--cream);border:1px solid var(--line);border-left-width:4px;border-radius:0 16px 16px 0;padding:20px 24px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.law h4{margin:0 0 4px;font-family:'Playfair Display',serif;color:var(--wine);font-size:1.18rem}
+.law .role{font-size:.78rem;color:var(--rose-deep);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+
+/* collapsible */
+details.acc{background:var(--cream);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+details.acc summary{cursor:pointer;padding:15px 20px;font-weight:600;color:var(--wine);list-style:none;display:flex;align-items:center;gap:12px;font-size:1rem}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{margin-left:auto;transition:.25s;color:var(--rose)}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+details.acc summary:hover{background:var(--bg-wash)}
+details.acc .body{padding:0 20px 18px;color:var(--ink-soft)}
+details.acc .body p:first-child{margin-top:0}
+
+/* cheatsheet */
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.chip{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+.chip .k{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:6px}
+.chip .v{font-size:.92rem;color:var(--ink);line-height:1.55}
+.chip .v b{color:var(--wine-2)}
+
+/* quiz */
+.quiz{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:8px;box-shadow:var(--shadow)}
+.q{padding:22px 24px;border-bottom:1px solid var(--line-soft)}
+.q:last-child{border-bottom:none}
+.q .qmeta{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:8px}
+.q .qtext{font-weight:600;color:var(--ink);margin-bottom:14px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{
+  text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 15px;
+  cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink);transition:.15s;display:flex;gap:10px;align-items:flex-start;width:100%
+}
+.opt .lt{font-weight:700;color:var(--rose-deep);flex:0 0 auto}
+.opt:hover{border-color:var(--rose-soft);background:var(--bg-wash)}
+.opt.correct{border-color:var(--sage-deep);background:#EAF4EE}
+.opt.correct .lt{color:var(--sage-deep)}
+.opt.wrong{border-color:#D98A9E;background:#FCEAEF}
+.opt:disabled{cursor:default}
+.explain{margin-top:12px;background:var(--bg-wash);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem;color:var(--ink-soft);display:none}
+.explain.show{display:block}
+.explain b{color:var(--wine-2)}
+.quiz-score{text-align:center;padding:18px;font-family:'Playfair Display',serif;color:var(--wine);font-size:1.05rem}
+
+/* tips */
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tip{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.tip .n{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose-soft);font-size:1.6rem;line-height:1}
+.tip h4{margin:6px 0 6px;color:var(--wine);font-size:1.02rem}
+.tip p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* footer */
+footer{padding:44px 0 60px;border-top:1px solid var(--line-soft);margin-top:20px}
+footer .wrap{color:var(--ink-soft);font-size:.85rem}
+footer b{color:var(--wine)}
+.note{background:var(--bg-wash);border:1px dashed var(--rose-soft);border-radius:14px;padding:14px 18px;font-size:.82rem;color:var(--ink-soft);margin-top:16px}
+
+/* decorative mini svg divider */
+.divider{display:flex;justify-content:center;margin:34px 0}
+.divider svg{opacity:.7}
+
+/* responsive */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-art{order:-1;max-width:280px;margin:0 auto}
+  .grid2,.pillars,.tips{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex;margin-left:auto;background:var(--wine);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:600;cursor:pointer}
+  .pair{grid-template-columns:1fr;gap:0}
+  .pair .mid{border:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" fill="none"><path d="M20 4C11 4 5 13 8 22c2 6 8 8 12 6 3-1.5 4-5 2-7-1.5-1.5-4-1-5 1" stroke="#D25C89" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="17" stroke="#6E203F" stroke-width="1.4" fill="none" opacity=".35"/></svg>
+      Triết học Mác–Lênin
+    </div>
+    <button class="nav-toggle" id="navToggle">Mục lục</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#tongquan">Tổng quan</a>
+      <a href="#chuong1">Chương 1</a>
+      <a href="#chuong2">Chương 2</a>
+      <a href="#chuong3">Chương 3</a>
+      <a href="#cheat">Cheatsheet</a>
+      <a href="#luyentap">Luyện tập</a>
+      <a href="#meothi">Mẹo thi</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Học phần không chuyên · Ôn thi cuối kỳ</span>
+      <h1>Sổ tay ôn tập <em>Triết học Mác – Lênin</em></h1>
+      <p class="lead">Toàn bộ kiến thức cốt lõi 3 chương, hệ thống hoá theo hai trụ cột — chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử — kèm cheatsheet ghi nhớ nhanh và 15 câu luyện tập có giải thích.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>chương trọng tâm</span></div>
+        <div class="stat"><b>2</b><span>nguyên lý · 3 quy luật</span></div>
+        <div class="stat"><b>6</b><span>cặp phạm trù</span></div>
+        <div class="stat"><b>40</b><span>câu ngân hàng đề</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- Signature: spiral of "phủ định của phủ định" (development as ascending spiral) -->
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vòng xoáy phát triển">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#EBA9C4"/><stop offset="1" stop-color="#B8467A"/>
+          </linearGradient>
+          <radialGradient id="g2"><stop offset="0" stop-color="#FBE3EC"/><stop offset="1" stop-color="#F7DBE6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="160" cy="160" r="150" fill="url(#g2)"/>
+        <g class="spin">
+          <path d="M160 160 m0 0
+                   C 160 120 200 120 200 160
+                   C 200 210 130 210 130 150
+                   C 130 80 220 80 220 165
+                   C 220 260 90 260 90 145
+                   C 90 30 260 30 260 168"
+                fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="260" cy="168" r="9" fill="#B8467A"/>
+          <circle cx="160" cy="160" r="5" fill="#6E203F"/>
+        </g>
+        <!-- thesis / antithesis / synthesis dots -->
+        <g font-family="Playfair Display, serif" font-style="italic" font-size="13" fill="#6E203F">
+          <circle cx="200" cy="160" r="4" fill="#D25C89"/>
+          <circle cx="130" cy="150" r="4" fill="#7FA98C"/>
+          <circle cx="220" cy="165" r="4" fill="#BE9438"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- TONG QUAN -->
+<section class="section" id="tongquan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Bản đồ môn học</span>
+      <h2>Hai trụ cột, một thế giới quan</h2>
+      <p>Triết học Mác – Lênin là hệ thống quan điểm <span class="term">duy vật biện chứng</span> về tự nhiên, xã hội và tư duy — thống nhất hữu cơ giữa chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử. Hai chức năng cơ bản: <span class="hl">thế giới quan</span> và <span class="hl">phương pháp luận</span>.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-k">Chương 1–2 · phần "thế giới"</div>
+        <h3>Chủ nghĩa duy vật biện chứng</h3>
+        <ul>
+          <li>Vật chất & ý thức: cái nào có trước, quyết định cái nào</li>
+          <li>2 nguyên lý: mối liên hệ phổ biến · sự phát triển</li>
+          <li>3 quy luật: lượng–chất · mâu thuẫn · phủ định của phủ định</li>
+          <li>6 cặp phạm trù cơ bản</li>
+          <li>Lý luận nhận thức: thực tiễn & chân lý</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="p-k">Chương 3 · phần "xã hội"</div>
+        <h3>Chủ nghĩa duy vật lịch sử</h3>
+        <ul>
+          <li>Sản xuất vật chất — cơ sở tồn tại của xã hội</li>
+          <li>Biện chứng lực lượng sản xuất ↔ quan hệ sản xuất</li>
+          <li>Cơ sở hạ tầng ↔ kiến trúc thượng tầng</li>
+          <li>Hình thái kinh tế – xã hội, giai cấp, nhà nước</li>
+          <li>Con người & bản chất con người</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider">
+      <svg width="120" height="20" viewBox="0 0 120 20"><path d="M2 10h40M78 10h40" stroke="#EBA9C4" stroke-width="1.5"/><circle cx="60" cy="10" r="5" fill="none" stroke="#D25C89" stroke-width="1.5"/><circle cx="60" cy="10" r="1.6" fill="#D25C89"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- CHUONG 1 -->
+<section class="section" id="chuong1">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Chương 01</span>
+      <h2>Khái luận về triết học & Triết học Mác – Lênin</h2>
+      <p>Triết học ra đời, đối tượng qua các thời kỳ, vấn đề cơ bản của triết học, và những điều kiện làm nên bước ngoặt cách mạng trong triết học của Mác.</p>
+    </div>
+
+    <div class="card">
+      <h3>Nguồn gốc & khái niệm triết học <span class="tag">1.1</span></h3>
+      <p><span class="term">Triết học</span> là hệ thống quan điểm lý luận <span class="hl">chung nhất</span> về thế giới và vị trí con người trong thế giới đó; là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy.</p>
+      <ul>
+        <li>Là dạng tri thức <span class="term">lý luận</span> xuất hiện sớm nhất, thay thế tư duy huyền thoại và tôn giáo (Tô tem giáo, Bái vật giáo, Saman giáo).</li>
+        <li>Ra đời khoảng thế kỷ VIII–VI TCN ở cả phương Đông và phương Tây, khi tư duy con người đạt trình độ trừu tượng hoá, khái quát hoá.</li>
+        <li>Đặc trưng tri thức triết học: tính <span class="term">hệ thống</span>, tính <span class="term">lý luận</span>, tính <span class="term">chung nhất</span>.</li>
+        <li>Thuật ngữ "triết gia" (philosophos) xuất hiện đầu tiên ở <span class="term">Heraclitus</span> — người nghiên cứu bản chất sự vật.</li>
+      </ul>
+      <div class="quote">"Triết học không treo lơ lửng ở ngoài thế giới, cũng như bộ óc không tồn tại bên ngoài con người."<cite>— C. Mác</cite></div>
+    </div>
+
+    <div class="card">
+      <h3>Vấn đề cơ bản của triết học <span class="tag">1.2</span></h3>
+      <p>Ph. Ăngghen: vấn đề cơ bản lớn của mọi triết học là <span class="hl">quan hệ giữa tư duy và tồn tại</span> (ý thức và vật chất). Gồm hai mặt:</p>
+      <div class="pair">
+        <div class="side-a">
+          <h5>Mặt thứ nhất — Bản thể luận</h5>
+          <p>Giữa vật chất và ý thức, cái nào có trước, cái nào quyết định? → chia thành <b>chủ nghĩa duy vật</b> (vật chất có trước) và <b>chủ nghĩa duy tâm</b> (ý thức có trước).</p>
+        </div>
+        <div class="mid">&</div>
+        <div class="side-b">
+          <h5>Mặt thứ hai — Nhận thức luận</h5>
+          <p>Con người có khả năng nhận thức được thế giới không? → <b>khả tri luận</b> (nhận thức được) và <b>bất khả tri luận</b> (không thể nhận thức tận cùng).</p>
+        </div>
+      </div>
+      <h4>Ba hình thức lịch sử của chủ nghĩa duy vật</h4>
+      <ul>
+        <li><span class="term">CNDV chất phác</span> (cổ đại): đồng nhất vật chất với vật thể cụ thể (nước, lửa, nguyên tử…).</li>
+        <li><span class="term">CNDV siêu hình</span> (TK XVII–XVIII): máy móc, tách rời, tĩnh tại.</li>
+        <li><span class="term">CNDV biện chứng</span> (Mác – Ăngghen): đỉnh cao, thống nhất duy vật với biện chứng.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Triết học — hạt nhân lý luận của thế giới quan <span class="tag">1.3</span></h3>
+      <p><span class="term">Thế giới quan</span> là toàn bộ những quan điểm về thế giới và vị trí con người trong đó, định hướng cho nhận thức và hành động. Khái niệm gốc Đức "Weltanschauung", được <span class="term">Kant</span> dùng đầu tiên.</p>
+      <ul>
+        <li>Ba loại hình phát triển: thế giới quan <span class="term">huyền thoại → tôn giáo → triết học</span>.</li>
+        <li>Triết học là <span class="hl">hạt nhân lý luận chung nhất</span> của thế giới quan — nâng thế giới quan lên trình độ tự giác, lý luận.</li>
+        <li>Thế giới quan duy vật biện chứng = tri thức khoa học + niềm tin khoa học + lý tưởng cách mạng.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Điều kiện ra đời triết học Mác <span class="tag">1.4</span></h3>
+      <p>Triết học Mác ra đời <span class="term">những năm 40 của thế kỷ XIX</span>, từ ba nhóm tiền đề và nhân tố chủ quan.</p>
+      <div class="grid2">
+        <div>
+          <h4>Điều kiện kinh tế – xã hội</h4>
+          <ul>
+            <li>CNTB phát triển, giai cấp vô sản xuất hiện với tư cách lực lượng chính trị độc lập.</li>
+            <li>Phong trào Hiến chương (Anh), khởi nghĩa thợ dệt Xilêdi, công nhân Lyon (Pháp).</li>
+          </ul>
+          <h4>Tiền đề khoa học tự nhiên</h4>
+          <ul>
+            <li>Định luật bảo toàn & chuyển hoá năng lượng.</li>
+            <li>Học thuyết tế bào.</li>
+            <li>Thuyết tiến hoá của Darwin.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tiền đề lý luận</h4>
+          <ul>
+            <li>Triết học cổ điển Đức: phép biện chứng của <span class="term">Hegel</span> + chủ nghĩa duy vật của <span class="term">Feuerbach</span>.</li>
+            <li>Kinh tế chính trị Anh: A. Smith, D. Ricardo.</li>
+            <li>CNXH không tưởng Pháp: Saint-Simon, Fourier.</li>
+          </ul>
+          <h4>Nhân tố chủ quan</h4>
+          <ul>
+            <li>Thiên tài, lao động khoa học nghiêm túc và lập trường giai cấp công nhân của Mác & Ăngghen.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Đối tượng & chức năng <span class="tag">1.5</span></h3>
+      <p><span class="term">Đối tượng:</span> giải quyết mối quan hệ vật chất – ý thức trên lập trường duy vật biện chứng; nghiên cứu những <span class="hl">quy luật chung nhất</span> của tự nhiên, xã hội, tư duy.</p>
+      <div class="pair">
+        <div class="side-a">
+          <h5>Chức năng thế giới quan</h5>
+          <p>Đem lại thế giới quan duy vật biện chứng — "cặp kính" giúp con người nhận thức đúng đắn thế giới hiện thực và chính mình.</p>
+        </div>
+        <div class="mid">+</div>
+        <div class="side-b">
+          <h5>Chức năng phương pháp luận</h5>
+          <p>Trang bị hệ thống khái niệm, phạm trù, quy luật làm công cụ tư duy khoa học; tránh chủ quan, duy ý chí và tư duy siêu hình.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHUONG 2 -->
+<section class="section" id="chuong2">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Chương 02</span>
+      <h2>Chủ nghĩa duy vật biện chứng</h2>
+      <p>Vật chất và ý thức, hai nguyên lý, ba quy luật, sáu cặp phạm trù, và lý luận nhận thức — bộ khung tư duy biện chứng.</p>
+    </div>
+
+    <div class="card">
+      <h3>Vật chất — định nghĩa của V.I. Lênin <span class="tag">2.1</span></h3>
+      <div class="quote">"Vật chất là một phạm trù triết học dùng để chỉ <b>thực tại khách quan</b> được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào cảm giác."<cite>— V.I. Lênin</cite></div>
+      <ul>
+        <li>Thuộc tính chung nhất, cơ bản nhất của vật chất là <span class="term">tồn tại khách quan</span>, độc lập với ý thức.</li>
+        <li><span class="term">Vận động</span> là phương thức tồn tại; <span class="term">không gian – thời gian</span> là hình thức tồn tại của vật chất.</li>
+        <li>5 hình thức vận động: cơ học → vật lý → hoá học → sinh học → xã hội (cao nhất).</li>
+        <li>Thế giới thống nhất ở <span class="hl">tính vật chất</span> — cơ sở của mọi mối liên hệ.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Nguồn gốc, bản chất & kết cấu của ý thức <span class="tag">2.2</span></h3>
+      <div class="grid2">
+        <div>
+          <h4>Nguồn gốc tự nhiên <span style="font-weight:400;color:var(--ink-soft);font-size:.82rem">(điều kiện cần)</span></h4>
+          <ul>
+            <li><span class="term">Bộ óc người</span> — cơ quan vật chất của ý thức.</li>
+            <li><span class="term">Phản ánh</span> — thuộc tính phổ biến của vật chất; ý thức là hình thức phản ánh cao nhất.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Nguồn gốc xã hội <span style="font-weight:400;color:var(--ink-soft);font-size:.82rem">(điều kiện đủ)</span></h4>
+          <ul>
+            <li><span class="term">Lao động</span> — phương thức tồn tại cơ bản của con người.</li>
+            <li><span class="term">Ngôn ngữ</span> — "vỏ vật chất" của tư duy, hiện thực trực tiếp của ý thức.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Bản chất</h4>
+      <p>Ý thức là <span class="hl">hình ảnh chủ quan của thế giới khách quan</span> — là "hình ảnh" sự vật trong óc người, tồn tại phi cảm tính. Hai mặt bản chất: <span class="term">phản ánh</span> và <span class="term">sáng tạo</span> — trong đó sáng tạo là thuộc tính đặc trưng bản chất nhất.</p>
+      <h4>Kết cấu</h4>
+      <p>Theo chiều ngang: <span class="term">tri thức</span> (cốt lõi) · tình cảm · ý chí. Theo chiều dọc: <span class="term">tự ý thức</span> · tiềm thức · vô thức.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mối quan hệ vật chất – ý thức & ý nghĩa phương pháp luận <span class="tag">2.3</span></h3>
+      <ul>
+        <li>Vật chất <span class="term">quyết định</span> ý thức (nguồn gốc, nội dung, bản chất).</li>
+        <li>Ý thức có <span class="term">tính độc lập tương đối</span> và <span class="hl">tác động trở lại</span> vật chất thông qua hoạt động thực tiễn.</li>
+      </ul>
+      <div class="pair">
+        <div class="side-a">
+          <h5>Nguyên tắc khách quan</h5>
+          <p>Xuất phát từ hiện thực khách quan, tôn trọng quy luật; chống chủ quan, duy ý chí.</p>
+        </div>
+        <div class="mid">↔</div>
+        <div class="side-b">
+          <h5>Phát huy tính năng động chủ quan</h5>
+          <p>Phát huy vai trò của tri thức, ý chí, tính tích cực, sáng tạo của con người.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Hai nguyên lý của phép biện chứng duy vật <span class="tag">2.4</span></h3>
+      <div class="grid2">
+        <div>
+          <h4>① Nguyên lý về mối liên hệ phổ biến</h4>
+          <p>Mọi sự vật, hiện tượng tồn tại trong sự ràng buộc, tác động qua lại. Tính chất: <span class="term">khách quan · phổ biến · đa dạng</span>.</p>
+          <p style="font-size:.88rem"><b>PPL:</b> quan điểm <span class="hl">toàn diện</span> và <span class="hl">lịch sử – cụ thể</span>; tránh nguỵ biện và chiết trung.</p>
+        </div>
+        <div>
+          <h4>② Nguyên lý về sự phát triển</h4>
+          <p>Phát triển là vận động <span class="term">đi lên</span>, từ thấp đến cao, từ đơn giản đến phức tạp, qua bước nhảy. Tính chất: khách quan · phổ biến · kế thừa · đa dạng.</p>
+          <p style="font-size:.88rem"><b>PPL:</b> quan điểm <span class="hl">phát triển</span>; tránh bảo thủ, trì trệ.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ba quy luật cơ bản <span class="tag">2.5</span></h3>
+      <div class="law">
+        <div class="role">Cách thức của sự phát triển</div>
+        <h4>Lượng đổi → Chất đổi</h4>
+        <p><span class="term">Lượng</span> tích luỹ dần, khi vượt qua <span class="term">độ</span> tại <span class="term">điểm nút</span> thì gây <span class="term">bước nhảy</span>, tạo <span class="term">chất</span> mới. PPL: tích luỹ đủ lượng, chống nôn nóng ("tả khuynh") lẫn bảo thủ ("hữu khuynh").</p>
+      </div>
+      <div class="law">
+        <div class="role">Nguồn gốc, động lực của sự phát triển</div>
+        <h4>Thống nhất & đấu tranh của các mặt đối lập (mâu thuẫn)</h4>
+        <p>Mọi sự vật chứa các <span class="term">mặt đối lập</span>; <span class="hl">đấu tranh</span> giữa chúng là nguồn gốc, động lực bên trong của vận động, phát triển. Thống nhất là tương đối, đấu tranh là tuyệt đối.</p>
+      </div>
+      <div class="law">
+        <div class="role">Khuynh hướng của sự phát triển</div>
+        <h4>Phủ định của phủ định</h4>
+        <p>Phát triển qua những lần <span class="term">phủ định biện chứng</span> (có kế thừa) — đi theo đường "<span class="hl">xoáy ốc</span>": lặp lại cái cũ ở trình độ cao hơn, dường như quay về điểm xuất phát nhưng trên cơ sở mới.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sáu cặp phạm trù cơ bản <span class="tag">2.6</span></h3>
+      <div class="pair"><div class="side-a"><h5>Cái riêng</h5><p>Sự vật, hiện tượng, quá trình riêng lẻ.</p></div><div class="mid">—</div><div class="side-b"><h5>Cái chung</h5><p>Thuộc tính lặp lại ở nhiều cái riêng; cái chung sâu sắc hơn, cái riêng phong phú hơn.</p></div></div>
+      <div class="pair"><div class="side-a"><h5>Nguyên nhân</h5><p>Tương tác sinh ra kết quả.</p></div><div class="mid">→</div><div class="side-b"><h5>Kết quả</h5><p>Do nguyên nhân tạo ra; kết quả có thể tác động trở lại nguyên nhân.</p></div></div>
+      <div class="pair"><div class="side-a"><h5>Tất nhiên</h5><p>Do bản chất bên trong quy định, nhất định xảy ra.</p></div><div class="mid">—</div><div class="side-b"><h5>Ngẫu nhiên</h5><p>Do nguyên nhân bên ngoài; ngẫu nhiên là hình thức biểu hiện của tất nhiên.</p></div></div>
+      <div class="pair"><div class="side-a"><h5>Nội dung</h5><p>Tổng thể các yếu tố, quá trình cấu thành sự vật (quyết định).</p></div><div class="mid">—</div><div class="side-b"><h5>Hình thức</h5><p>Phương thức tồn tại, tổ chức của nội dung; hình thức tác động trở lại nội dung.</p></div></div>
+      <div class="pair"><div class="side-a"><h5>Bản chất</h5><p>Tổng hợp các mối liên hệ tất nhiên, ổn định bên trong — quyết định sự vật.</p></div><div class="mid">—</div><div class="side-b"><h5>Hiện tượng</h5><p>Biểu hiện bên ngoài, dễ biến đổi của bản chất.</p></div></div>
+      <div class="pair"><div class="side-a"><h5>Khả năng</h5><p>Cái chưa có nhưng sẽ có khi đủ điều kiện (tiền đề, xu hướng).</p></div><div class="mid">⇒</div><div class="side-b"><h5>Hiện thực</h5><p>Cái đang tồn tại; khả năng thành hiện thực khi hội đủ điều kiện.</p></div></div>
+    </div>
+
+    <details class="acc">
+      <summary>Mở rộng: Lý luận nhận thức — thực tiễn & chân lý <span class="chev">▾</span></summary>
+      <div class="body">
+        <p><span class="term">Thực tiễn</span> là toàn bộ hoạt động vật chất – cảm tính, có mục đích, mang tính lịch sử – xã hội nhằm cải biến tự nhiên và xã hội. Ba hình thức: <b>sản xuất vật chất</b> (cơ bản nhất), <b>chính trị – xã hội</b>, <b>thực nghiệm khoa học</b>.</p>
+        <p>Vai trò của thực tiễn với nhận thức: là <b>cơ sở, động lực, mục đích</b> của nhận thức và là <b>tiêu chuẩn kiểm tra chân lý</b>. Con đường biện chứng: <em>"Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn"</em> (Lênin).</p>
+        <p><span class="term">Chân lý</span> là tri thức phù hợp với hiện thực khách quan, được thực tiễn kiểm nghiệm. Tính chất: khách quan · tương đối · tuyệt đối · cụ thể.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- CHUONG 3 -->
+<section class="section" id="chuong3">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Chương 03</span>
+      <h2>Chủ nghĩa duy vật lịch sử</h2>
+      <p>Vận dụng phép biện chứng duy vật vào xã hội: sản xuất vật chất, các quy luật vận động của xã hội, và con người.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sản xuất vật chất — cơ sở tồn tại của xã hội <span class="tag">3.1</span></h3>
+      <p><span class="term">Sản xuất vật chất</span> là quá trình con người dùng công cụ tác động vào tự nhiên, cải biến nó để tạo ra của cải — là cơ sở của sự tồn tại và phát triển xã hội, là <span class="hl">tiền đề của mọi hoạt động lịch sử</span>.</p>
+      <div class="quote">"Việc sản xuất ra những tư liệu sinh hoạt vật chất trực tiếp… tạo ra một cơ sở, từ đó mà người ta phát triển các thể chế nhà nước, các quan điểm pháp quyền, nghệ thuật và thậm chí cả những quan niệm tôn giáo."<cite>— C. Mác</cite></div>
+    </div>
+
+    <div class="card">
+      <h3>Biện chứng lực lượng sản xuất & quan hệ sản xuất <span class="tag">3.2</span></h3>
+      <p><span class="term">Phương thức sản xuất</span> = sự thống nhất giữa lực lượng sản xuất (ở một trình độ) và quan hệ sản xuất tương ứng.</p>
+      <div class="pair">
+        <div class="side-a">
+          <h5>Lực lượng sản xuất <span style="font-size:.7rem;font-weight:400">(nội dung)</span></h5>
+          <p><b>Người lao động</b> (quyết định, hàng đầu) + <b>tư liệu sản xuất</b> (công cụ lao động là yếu tố động nhất, cách mạng nhất). Biểu hiện quan hệ người – tự nhiên.</p>
+        </div>
+        <div class="mid">↔</div>
+        <div class="side-b">
+          <h5>Quan hệ sản xuất <span style="font-size:.7rem;font-weight:400">(hình thức)</span></h5>
+          <p>Ba mặt: <b>sở hữu</b> tư liệu sản xuất (quyết định) · <b>tổ chức – quản lý</b> · <b>phân phối</b> sản phẩm. Biểu hiện quan hệ người – người.</p>
+        </div>
+      </div>
+      <h4>Quy luật: QHSX phù hợp với trình độ phát triển của LLSX</h4>
+      <ul>
+        <li>LLSX <span class="term">quyết định</span> QHSX; LLSX luôn vận động, QHSX "đứng im" tương đối → nảy sinh mâu thuẫn.</li>
+        <li>QHSX <span class="term">tác động trở lại</span>: phù hợp thì thúc đẩy, không phù hợp thành "<span class="hl">xiềng xích</span>" kìm hãm.</li>
+        <li>Vận dụng: nền kinh tế thị trường định hướng XHCN nhiều thành phần ở Việt Nam.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Cơ sở hạ tầng & kiến trúc thượng tầng <span class="tag">3.3</span></h3>
+      <div class="pair">
+        <div class="side-a">
+          <h5>Cơ sở hạ tầng</h5>
+          <p>Toàn bộ những QHSX hợp thành cơ cấu kinh tế của xã hội. Gồm QHSX thống trị, tàn dư và mầm mống. <b>Quyết định</b> kiến trúc thượng tầng.</p>
+        </div>
+        <div class="mid">→</div>
+        <div class="side-b">
+          <h5>Kiến trúc thượng tầng</h5>
+          <p>Quan điểm chính trị, pháp quyền, đạo đức, tôn giáo… + các thiết chế (nhà nước, đảng phái…). <b>Tác động trở lại</b> cơ sở hạ tầng.</p>
+        </div>
+      </div>
+      <p style="font-size:.9rem;margin-top:14px"><b>Ghi nhớ:</b> khi <span class="hl">cơ sở kinh tế thay đổi</span> thì toàn bộ kiến trúc thượng tầng đồ sộ cũng bị đảo lộn, biến đổi.</p>
+    </div>
+
+    <div class="card">
+      <h3>Hình thái kinh tế – xã hội <span class="tag">3.4</span></h3>
+      <p><span class="term">Hình thái kinh tế – xã hội</span> là một xã hội ở từng giai đoạn, với kiểu QHSX đặc trưng (cơ sở hạ tầng) phù hợp trình độ LLSX và kiến trúc thượng tầng tương ứng.</p>
+      <ul>
+        <li>Sự thay thế các hình thái là một <span class="hl">quá trình lịch sử – tự nhiên</span>, do các quy luật khách quan chi phối.</li>
+        <li>5 hình thái: cộng sản nguyên thuỷ → chiếm hữu nô lệ → phong kiến → tư bản chủ nghĩa → cộng sản chủ nghĩa (giai đoạn đầu là XHCN).</li>
+        <li>Sản xuất vật chất là cơ sở cho xã hội phát triển từ CNTB lên chủ nghĩa cộng sản.</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <details class="acc">
+        <summary>Giai cấp, dân tộc & đấu tranh giai cấp <span class="chev">▾</span></summary>
+        <div class="body">
+          <p><b>Giai cấp</b> là những tập đoàn người khác nhau về địa vị trong một hệ thống sản xuất xã hội nhất định — then chốt là quan hệ <b>sở hữu tư liệu sản xuất</b>. Nguồn gốc sâu xa: sự phát triển của LLSX; nguồn gốc trực tiếp: chế độ tư hữu.</p>
+          <p><b>Đấu tranh giai cấp</b> là động lực trực tiếp của lịch sử các xã hội có giai cấp; đỉnh cao là cách mạng xã hội. Trong xã hội TBCN, QHSX thống trị là quan hệ giữa hai giai cấp <b>tư sản và vô sản</b>.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Nhà nước & cách mạng xã hội <span class="chev">▾</span></summary>
+        <div class="body">
+          <p><b>Nhà nước</b> ra đời từ mâu thuẫn giai cấp không thể điều hoà — là bộ máy trấn áp của giai cấp thống trị. Đặc trưng: lãnh thổ, quyền lực công cộng, thu thuế.</p>
+          <p><b>Cách mạng xã hội</b> là bước chuyển từ hình thái KT-XH thấp lên cao, giải quyết mâu thuẫn giữa LLSX và QHSX bằng việc thay đổi chính quyền nhà nước.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Tồn tại xã hội & ý thức xã hội <span class="chev">▾</span></summary>
+        <div class="body">
+          <p><b>Tồn tại xã hội</b> (phương thức sản xuất, điều kiện tự nhiên, dân số) <b>quyết định</b> <b>ý thức xã hội</b>. Ý thức xã hội có tính độc lập tương đối: lạc hậu hơn, vượt trước, kế thừa, tác động qua lại và <b>tác động trở lại</b> tồn tại xã hội.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Con người & bản chất con người <span class="chev">▾</span></summary>
+        <div class="body">
+          <p>Con người là thực thể thống nhất <b>sinh học – xã hội</b>; <b>lao động</b> là yếu tố quyết định làm con người tách khỏi và cải tạo tự nhiên. Con người vừa là <b>chủ thể</b>, vừa là <b>sản phẩm</b> của lịch sử.</p>
+          <p><b>Luận điểm cốt lõi:</b> "Trong tính hiện thực của nó, bản chất con người là <b>tổng hoà những quan hệ xã hội</b>" (C. Mác) — đặt con người trong <b>nguyên tắc toàn diện</b>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CHEATSHEET -->
+<section class="section" id="cheat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Ghi nhớ nhanh</span>
+      <h2>Cheatsheet — mang vào phòng thi trong đầu</h2>
+      <p>Những định nghĩa "khung", công thức tư duy và cụm từ chốt hay xuất hiện trong đề trắc nghiệm.</p>
+    </div>
+    <div class="cheat">
+      <div class="chip"><div class="k">Định nghĩa vật chất</div><div class="v">Phạm trù triết học chỉ <b>thực tại khách quan</b> tồn tại độc lập với cảm giác, được cảm giác chép lại, phản ánh.</div></div>
+      <div class="chip"><div class="k">Bản chất ý thức</div><div class="v"><b>Hình ảnh chủ quan</b> của thế giới khách quan; hai mặt: <b>phản ánh + sáng tạo</b> (sáng tạo là đặc trưng nhất).</div></div>
+      <div class="chip"><div class="k">Nguồn gốc ý thức</div><div class="v">Tự nhiên (bộ óc + phản ánh) = điều kiện <b>cần</b>; Xã hội (lao động + ngôn ngữ) = điều kiện <b>đủ</b>.</div></div>
+      <div class="chip"><div class="k">2 nguyên lý</div><div class="v">Mối liên hệ phổ biến → quan điểm <b>toàn diện</b>. Sự phát triển → quan điểm <b>phát triển</b>.</div></div>
+      <div class="chip"><div class="k">3 quy luật</div><div class="v">Lượng–chất = <b>cách thức</b>; Mâu thuẫn = <b>nguồn gốc/động lực</b>; Phủ định của phủ định = <b>khuynh hướng</b> (xoáy ốc).</div></div>
+      <div class="chip"><div class="k">Phản ánh</div><div class="v">Tái tạo đặc điểm của hệ thống vật chất này ở hệ thống vật chất khác — thuộc tính <b>phổ biến của vật chất</b>.</div></div>
+      <div class="chip"><div class="k">Phát triển vs vận động</div><div class="v">Phát triển là <b>quá trình vận động theo khuynh hướng đi lên</b>.</div></div>
+      <div class="chip"><div class="k">LLSX ↔ QHSX</div><div class="v">LLSX là <b>nội dung</b> (quyết định), QHSX là <b>hình thức</b>. Công cụ lao động = thước đo trình độ cải biến tự nhiên.</div></div>
+      <div class="chip"><div class="k">CSHT ↔ KTTT</div><div class="v">Cơ sở hạ tầng (kinh tế) <b>quyết định</b> kiến trúc thượng tầng; cơ sở kinh tế đổi thì KTTT đảo lộn.</div></div>
+      <div class="chip"><div class="k">Bản chất con người</div><div class="v"><b>Tổng hoà các quan hệ xã hội</b>; con người vừa là chủ thể vừa là sản phẩm của lịch sử.</div></div>
+      <div class="chip"><div class="k">Bẫy: duy vật kinh tế</div><div class="v">Tuyệt đối hoá kinh tế, phủ nhận chính trị → <b>chủ nghĩa duy vật kinh tế</b>. Ngược lại → chủ quan duy ý chí.</div></div>
+      <div class="chip"><div class="k">Bẫy: "óc tiết ra ý thức"</div><div class="v">"Óc tiết ra ý thức như gan tiết mật" → <b>chủ nghĩa duy vật tầm thường</b>.</div></div>
+      <div class="chip"><div class="k">2 chức năng triết học Mác</div><div class="v"><b>Thế giới quan</b> + <b>phương pháp luận</b> khoa học, cách mạng.</div></div>
+      <div class="chip"><div class="k">Triết học & TGQ</div><div class="v">Triết học là <b>hạt nhân lý luận chung nhất</b> của thế giới quan.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LUYEN TAP -->
+<section class="section" id="luyentap">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Luyện tập</span>
+      <h2>15 câu tự kiểm tra (có giải thích)</h2>
+      <p>Chọn đáp án — đúng/sai hiện ngay kèm giải thích ngắn. Bộ câu trích từ ngân hàng đề HK243 (40 câu).</p>
+    </div>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz-score" id="score"></div>
+    <div class="note">Đây là 15/40 câu tiêu biểu trải đều 3 chương. Muốn mình dựng trọn bộ 40 câu dạng thi thử tính giờ hay xuất ra PDF/flashcard thì nói nhé.</div>
+  </div>
+</section>
+
+<!-- MEO THI -->
+<section class="section" id="meothi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Chiến thuật</span>
+      <h2>Mẹo ăn điểm & bẫy thường gặp</h2>
+    </div>
+    <div class="tips">
+      <div class="tip"><div class="n">01</div><h4>Nhớ "vai trò" của mỗi quy luật</h4><p>Đề hay hỏi quy luật nào chỉ <em>cách thức</em>, <em>nguồn gốc</em> hay <em>khuynh hướng</em>. Gắn nhãn: lượng–chất (cách thức), mâu thuẫn (nguồn gốc), phủ định (khuynh hướng).</p></div>
+      <div class="tip"><div class="n">02</div><h4>Phân biệt "cái quyết định"</h4><p>Vật chất → ý thức; LLSX → QHSX; CSHT → KTTT; tồn tại xã hội → ý thức xã hội. Chiều ngược lại luôn là "tác động trở lại".</p></div>
+      <div class="tip"><div class="n">03</div><h4>Cẩn thận câu điền khuyết trích dẫn</h4><p>Các câu trích Mác–Ăngghen–Lênin thường xoay quanh cụm chốt: "lực lượng sản xuất", "tổng hoà các quan hệ xã hội", "chung nhất"… Học thuộc cụm này.</p></div>
+      <div class="tip"><div class="n">04</div><h4>Nhận diện trường phái qua ví dụ</h4><p>"Óc tiết ý thức như gan tiết mật" = duy vật tầm thường; "ý niệm tuyệt đối sinh ra thế giới" = duy tâm khách quan; "cảm giác là tồn tại duy nhất" = duy tâm chủ quan.</p></div>
+      <div class="tip"><div class="n">05</div><h4>Điều kiện cần vs đủ</h4><p>Ý thức: nguồn gốc tự nhiên = điều kiện <em>cần</em>, nguồn gốc xã hội (lao động, ngôn ngữ) = điều kiện <em>đủ</em>.</p></div>
+      <div class="tip"><div class="n">06</div><h4>Đọc kỹ chữ "L.O."</h4><p>L.O.1 thường là câu lý thuyết/định nghĩa; L.O.2 là câu vận dụng (Việt Nam, thời kỳ quá độ, 30/4/1975…). Câu vận dụng đòi liên hệ thực tiễn.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sổ tay ôn tập Triết học Mác – Lênin</b> — biên soạn để hỗ trợ ôn tập, hệ thống hoá từ giáo trình Triết học Mác – Lênin (không chuyên), tài liệu biên soạn C1–C3 và ngân hàng đề HK243.</p>
+    <p style="margin-top:6px;font-size:.8rem">Nội dung tóm tắt phục vụ học tập; hình minh hoạ là SVG gốc. Để nắm chi tiết và trích dẫn chuẩn, đối chiếu với giáo trình và slide bài giảng gốc.</p>
+  </div>
+</footer>
+
+<script>
+// ---- scroll progress ----
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;prog.style.width=p+'%';},{passive:true});
+
+// ---- mobile nav ----
+const tgl=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+tgl.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// ---- active section highlight ----
+const secs=[...document.querySelectorAll('section[id]')];
+const navA=[...document.querySelectorAll('.nav-links a')];
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+
+// ---- quiz ----
+const QUIZ=[
+ {c:'Chương 1',q:'Theo triết học Mác – Lênin, đặc trưng của tri thức triết học là có tính:',o:['hệ thống, lý luận và khoa học','hệ thống, lý luận và chung nhất','hệ thống, toàn diện và chung nhất','hệ thống, toàn diện và phổ biến'],a:1,e:'Triết học khái quát các quy luật <b>chung nhất</b>; vì có cả triết học duy tâm/tôn giáo nên "khoa học" không phải đặc trưng chung.'},
+ {c:'Chương 1',q:'Thế giới quan triết học được xây dựng dựa trên:',o:['khái niệm, quy luật, phạm trù và nguyên lý','kinh nghiệm cảm tính hằng ngày','niềm tin tôn giáo','trực giác nghệ thuật'],a:0,e:'Triết học nâng thế giới quan lên trình độ <b>lý luận</b> bằng hệ thống khái niệm, phạm trù, quy luật, nguyên lý.'},
+ {c:'Chương 1',q:'Triết học Mác – Lênin xác định mối quan hệ giữa triết học với thế giới quan như thế nào?',o:['Triết học đồng nhất với thế giới quan','Triết học đứng ngoài thế giới quan','Thế giới quan là một bộ phận của triết học','Triết học là hạt nhân lý luận chung nhất của thế giới quan'],a:3,e:'Triết học là <b>hạt nhân lý luận</b> của thế giới quan, giúp nó tự giác và có hệ thống.'},
+ {c:'Chương 2',q:'Sự tái tạo những đặc điểm của một hệ thống vật chất này ở một hệ thống vật chất khác trong quá trình tác động qua lại của chúng là:',o:['sự phản ánh','sự vận động','sự phát triển','sự nhận thức'],a:0,e:'Đó là định nghĩa <b>phản ánh</b> — thuộc tính phổ biến của mọi dạng vật chất.'},
+ {c:'Chương 2',q:'Quan điểm "óc tiết ra ý thức như gan tiết ra mật" thuộc về:',o:['chủ nghĩa duy vật tầm thường','chủ nghĩa duy tâm khách quan','chủ nghĩa duy vật biện chứng','thuyết vật hoạt luận'],a:0,e:'Đây là sai lầm của <b>chủ nghĩa duy vật tầm thường</b> — quy ý thức về một dạng vật chất bài tiết.'},
+ {c:'Chương 2',q:'Về mối quan hệ giữa "phát triển" và "vận động":',o:['Phát triển và vận động là như nhau','Vận động là một dạng của phát triển','Phát triển đối lập với vận động','Phát triển là quá trình vận động theo khuynh hướng đi lên'],a:3,e:'Mọi phát triển đều là vận động, nhưng chỉ vận động <b>theo khuynh hướng đi lên</b> mới là phát triển.'},
+ {c:'Chương 2',q:'Phạm trù chỉ những biểu hiện của các mặt, mối liên hệ tất nhiên, tương đối ổn định ở bên ngoài được gọi là:',o:['bản chất','nội dung','hiện tượng','hình thức'],a:2,e:'Biểu hiện <b>bên ngoài</b>, dễ biến đổi của bản chất chính là <b>hiện tượng</b>.'},
+ {c:'Chương 2',q:'Yếu tố đóng vai trò quyết định trong quá trình đánh giá và cải tạo căn bản một sự vật, hiện tượng là:',o:['bản chất','hiện tượng','hình thức','ngẫu nhiên'],a:0,e:'Muốn cải tạo căn bản phải nắm và tác động vào <b>bản chất</b> — cái quyết định sự vật.'},
+ {c:'Chương 2',q:'Khả năng bị quy định bởi các thuộc tính và mối liên hệ ngẫu nhiên là khả năng:',o:['thực','tất nhiên','hình thức','cụ thể'],a:2,e:'Do gắn với mối liên hệ <b>ngẫu nhiên</b> nên gọi là khả năng <b>hình thức</b> (có thể xảy ra hoặc không).'},
+ {c:'Chương 3',q:'Nhân tố cơ bản, tất yếu tạo thành nội dung vật chất của quá trình sản xuất là:',o:['quan hệ sản xuất','đối tượng lao động','lực lượng sản xuất','tư liệu tiêu dùng'],a:2,e:'<b>Lực lượng sản xuất</b> là nội dung (mặt vật chất) của phương thức sản xuất; QHSX là hình thức.'},
+ {c:'Chương 3',q:'Yếu tố đóng vai trò là thước đo trình độ cải biến tự nhiên của con người là:',o:['người lao động','đối tượng lao động','tư liệu sản xuất','công cụ lao động'],a:3,e:'<b>Công cụ lao động</b> là yếu tố động nhất, cách mạng nhất — thước đo trình độ chinh phục tự nhiên.'},
+ {c:'Chương 3',q:'Mác nhận định toàn bộ kiến trúc thượng tầng đồ sộ cũng bị đảo lộn, biến đổi khi:',o:['ý thức xã hội thay đổi','giai cấp thống trị thay đổi','cơ sở kinh tế thay đổi','nhà nước thay đổi'],a:2,e:'Cơ sở hạ tầng (kinh tế) quyết định KTTT nên khi <b>cơ sở kinh tế thay đổi</b> thì KTTT biến đổi theo.'},
+ {c:'Chương 3',q:'Quan hệ sản xuất thống trị trong xã hội tư bản chủ nghĩa là quan hệ giữa hai giai cấp:',o:['địa chủ và nông dân','chủ nô và nô lệ','tư sản và vô sản','quý tộc và bình dân'],a:2,e:'Trong CNTB, quan hệ sản xuất thống trị là giữa <b>tư sản</b> (sở hữu TLSX) và <b>vô sản</b>.'},
+ {c:'Chương 3',q:'Con người vừa là chủ thể của ____, vừa là sản phẩm của ____:',o:['tự nhiên – tự nhiên','xã hội – tự nhiên','lịch sử – lịch sử','lao động – lao động'],a:2,e:'Con người vừa là <b>chủ thể</b> vừa là <b>sản phẩm</b> của <b>lịch sử</b> — do lao động và sáng tạo.'},
+ {c:'Vận dụng',q:'Tuyệt đối hoá kinh tế, hạ thấp hoặc phủ nhận yếu tố chính trị là rơi vào quan điểm của:',o:['chủ nghĩa chủ quan duy ý chí','chủ nghĩa duy tâm tầm thường','chủ nghĩa duy vật biện chứng','chủ nghĩa duy vật kinh tế'],a:3,e:'Tuyệt đối hoá kinh tế → <b>chủ nghĩa duy vật kinh tế</b>. Ngược lại (tuyệt đối hoá chính trị) → chủ quan duy ý chí.'}
+];
+const L=['A','B','C','D'];
+let answered=0,correct=0;
+const quiz=document.getElementById('quiz');
+QUIZ.forEach((item,i)=>{
+  const q=document.createElement('div');q.className='q';
+  q.innerHTML=`<div class="qmeta">Câu ${i+1} · ${item.c}</div><div class="qtext">${item.q}</div>`;
+  const opts=document.createElement('div');opts.className='opts';
+  item.o.forEach((t,j)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="lt">${L[j]}</span><span>${t}</span>`;
+    b.addEventListener('click',()=>{
+      if(q.dataset.done)return;q.dataset.done=1;answered++;
+      const btns=opts.querySelectorAll('.opt');btns.forEach(x=>x.disabled=true);
+      btns[item.a].classList.add('correct');
+      if(j===item.a){correct++;}else{b.classList.add('wrong');}
+      exp.classList.add('show');updateScore();
+    });
+    opts.appendChild(b);
+  });
+  const exp=document.createElement('div');exp.className='explain';
+  exp.innerHTML=`<b>${L[item.a]} đúng.</b> ${item.e}`;
+  q.appendChild(opts);q.appendChild(exp);quiz.appendChild(q);
+});
+const scoreEl=document.getElementById('score');
+function updateScore(){
+  scoreEl.textContent=`Đã làm ${answered}/${QUIZ.length} · Đúng ${correct}`;
+  if(answered===QUIZ.length){
+    const pct=Math.round(correct/QUIZ.length*100);
+    let msg=pct>=80?'Vững rồi, chốt đơn thôi!':pct>=50?'Khá ổn — ôn lại các câu sai nhé.':'Cần ôn thêm phần cơ bản.';
+    scoreEl.textContent=`Kết quả: ${correct}/${QUIZ.length} (${pct}%) · ${msg}`;
+  }
+}
+</script>
+</body>
+</html>
